@@ -1,8 +1,3 @@
-#define CR  "\033[0m"  /* reset  */
-#define CFR "\033[31m" /* red  */
-#define CFG "\033[32m" /* green  */
-#define CFY "\033[33m" /* yellow */
-
 P_BEGIN_DECLS
 
 /* Структура введенных параметров.

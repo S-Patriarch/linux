@@ -36,10 +36,10 @@ main(int argc, char *argv[])
                 fflush(stdout);
                 is_check = upd_detect_package_manager(&pm);
                 if (is_check == P_TRUE) {
-                        printf("\r["CFG"  OK  "CR"]\n");
+                        printf("\r["P_CFG"  OK  "P_CR"]\n");
                         error.pm = 0;
                 } else if (is_check == P_FALSE) {
-                        printf("\r["CFR"FAILED"CR"]\n");
+                        printf("\r["P_CFR"FAILED"P_CR"]\n");
                         error.pm = 1;
                 }
                 fflush(stdout);
@@ -48,10 +48,10 @@ main(int argc, char *argv[])
                 fflush(stdout);
                 is_check = upd_bash_arg(argc, argv, &flags);
                 if (is_check == P_TRUE) { 
-                        printf("\r["CFG"  OK  "CR"]\n");
+                        printf("\r["P_CFG"  OK  "P_CR"]\n");
                         error.arg = 0;
                 } else if (is_check == P_FALSE) {
-                        printf("\r["CFR"FAILED"CR"]\n");
+                        printf("\r["P_CFR"FAILED"P_CR"]\n");
                         error.arg = 1;
                 }
                 fflush(stdout);
@@ -60,10 +60,10 @@ main(int argc, char *argv[])
                 fflush(stdout);
                 is_check = upd_network_check();
                 if (is_check == P_TRUE) {
-                        printf("\r["CFG"  OK  "CR"]\n");
+                        printf("\r["P_CFG"  OK  "P_CR"]\n");
                         error.net = 0;
                 } else if (is_check == P_FALSE) {
-                        printf("\r["CFR"FAILED"CR"]\n");
+                        printf("\r["P_CFR"FAILED"P_CR"]\n");
                         error.net = 1;
                 }
                 fflush(stdout);
@@ -91,11 +91,12 @@ main(int argc, char *argv[])
 
 werror:
         if (error.pm == 1) 
-                printf(CFY"W:"CR" The package manager is not known\n");
+                printf(P_CFY"W:"P_CR" The package manager is not known\n");
         if (error.arg == 1) 
-                printf(CFY"W:"CR" Command line option [%s] unclear\n", argv[1]);   
+                printf(P_CFY"W:"P_CR" Command line option [%s] unclear\n", 
+                       argv[1]);   
         if (error.net == 1) {
-                printf(CFY"W:"CR" No internet connection\n");
+                printf(P_CFY"W:"P_CR" No internet connection\n");
                 if (flags.c == 1) {
                         putchar((int)'\n');
                         p_timer_start();
